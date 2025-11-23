@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-start: #0A0620;
+  --bg-end: #1A103D;
+}
+
+/* theme via tailwind.config.ts */
+
+html, body {
+  @apply bg-financeDeep text-gray-200;
+}
+
+.body-glow {
+  text-shadow: 0 0 10px rgba(140,84,255,0.4);
+}
+
+.section-card { @apply bg-cardBlue border border-borderBlue rounded-xl p-6; }
+@media (hover: hover) {
+  .section-card:hover { border-color: #4C84C4; }
+}
+@media (min-width: 768px) { .section-card { padding: 2rem; } }
+
+.section-title { @apply text-xl md:text-2xl font-semibold tracking-wide mb-4 text-white; }
+.section-underline { @apply h-[2px] w-12 mt-3 mb-4 bg-borderBlue rounded-full; }
+
+.stats-card { @apply bg-cardBlue rounded-lg border border-borderBlue px-6 py-4; }
+
+@layer utilities {
+  .bg-finance { @apply bg-finance; }
+  .bg-finance-deep { @apply bg-financeDeep; }
+  .text-finance-muted { color: theme('colors.financeMuted'); }
+  .border-finance { border-color: theme('colors.financeDeep'); }
+
+  .btn-primary { @apply bg-white text-techBlue border border-borderBlue rounded-xl px-5 py-2 transition inline-flex items-center justify-center gap-2 font-semibold; }
+  .btn-primary:hover { @apply bg-[#163A61] text-white; }
+  .btn-secondary { @apply border border-borderBlue text-white rounded-xl px-5 py-2 hover:bg-[#163A61] transition inline-flex items-center justify-center gap-2 font-medium; }
+
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+.link { @apply text-techBlue hover:text-white transition-colors; }
+/* unified in utilities above */
+
+.bg-animated {
+  background: radial-gradient(ellipse at top, #0A0620, #1A103D);
+  animation: bgpulse 12s ease-in-out infinite;
+}
+
+@keyframes bgpulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.06); }
+}
