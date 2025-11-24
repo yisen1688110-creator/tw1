@@ -72,6 +72,16 @@ const messages: ContactMessage[] = loadMessages()
 export const db = {
   blog,
   messages,
+  listMessages(): ContactMessage[] {
+    return messages
+  },
+  deleteMessage(id: string) {
+    const i = messages.findIndex(m => String(m.id) === String(id))
+    if (i === -1) return false
+    messages.splice(i, 1)
+    saveMessages(messages)
+    return true
+  },
   createArticle(data: Omit<BlogArticle, 'id' | 'createdAt' | 'updatedAt'>): BlogArticle {
     const now = new Date().toISOString()
     const rec: BlogArticle = { id: String(Date.now()), createdAt: now, updatedAt: now, ...data }

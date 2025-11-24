@@ -51,7 +51,13 @@ function Content() {
                 <td className="p-3">{new Date(it.createdAt).toLocaleString('zh-TW')}</td>
                 <td className="p-3 space-x-2">
                   <Link href={`/admin/messages/${it.id}`} className="px-2 py-1 rounded-md border border-white/20">查看</Link>
-                  <button onClick={async()=>{ await fetch(`/api/messages/${it.id}`, { method: 'DELETE' }); location.reload() }} className="px-2 py-1 rounded-md border border-white/20">刪除</button>
+                  <button
+                    onClick={async()=>{
+                      await fetch(`/api/messages?id=${encodeURIComponent(String(it.id))}`, { method: 'DELETE' })
+                      location.reload()
+                    }}
+                    className="px-2 py-1 rounded-md border border-white/20"
+                  >刪除</button>
                 </td>
               </tr>
             ))}

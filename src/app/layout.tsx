@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     jobTitle: profile.subtitle,
     knowsAbout: profile.expertise,
     alumniOf: profile.education.map((e: any) => e.school),
-    affiliation: ['行政院 / 國發會', '國際資產管理（占位）']
+    affiliation: ['行政院 / 國發會', '國際資產管理']
   }
 
   return (

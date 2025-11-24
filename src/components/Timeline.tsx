@@ -4,10 +4,10 @@ import Section from './Section'
 
 function deriveTimeline() {
   const items: { years: string; org: string; role: string; contribution: string }[] = []
-  items.push({ years: '1994–2002', org: '華爾街投資銀行/研究部（占位）', role: '量化研究員/資深分析師（占位）', contribution: '參與早期演算法交易架構與風險模型（占位）' })
-  items.push({ years: '2003–2012', org: '國際私募基金（占位）', role: '資產管理顧問（占位）', contribution: '全球資產配置與對沖策略（占位）' })
-  items.push({ years: '2018–2022', org: '行政院 / 國發會（占位）', role: '外部顧問', contribution: 'AI 金融監理沙盒與弱勢支援模型（占位）' })
-  items.push({ years: '2023–Now', org: 'Renaissance Technologies（占位）', role: '亞洲市場風控首席顧問', contribution: '風險管理框架與量化資訊制度（占位）' })
+  items.push({ years: '1994–2002', org: '華爾街投資銀行/研究部', role: '量化研究員/資深分析師', contribution: '參與早期演算法交易架構與風險模型' })
+  items.push({ years: '2003–2012', org: '國際私募基金', role: '資產管理顧問', contribution: '全球資產配置與對沖策略' })
+  items.push({ years: '2018–2022', org: '行政院 / 國發會', role: '外部顧問', contribution: 'AI 金融監理沙盒與弱勢支援模型' })
+  items.push({ years: '2023–Now', org: 'Renaissance Technologies', role: '亞洲市場風控首席顧問', contribution: '風險管理框架與量化資訊制度' })
   return items
 }
 

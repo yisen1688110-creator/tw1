@@ -81,10 +81,19 @@ function Content() {
                     className="relative z-50 px-2 py-1 rounded-md border border-white/20"
                     onClick={async(e)=>{
                       e.preventDefault(); e.stopPropagation();
-                      const r = await fetch(`/api/blog/slug/${encodeURIComponent(it.slug)}`, { method: 'DELETE' })
-                      if (r.ok) {
-                        setItems(prev => prev.filter(x => x.id !== it.id))
+                      const slug = (it.slug || '').trim()
+                      const targetSlug = slug ? `/api/blog/slug/${encodeURIComponent(slug)}` : ''
+                      const targetId = `/api/blog/${it.id}`
+                      let ok = false
+                      if (targetSlug) {
+                        const r1 = await fetch(targetSlug, { method: 'DELETE' })
+                        ok = r1.ok
                       }
+                      if (!ok) {
+                        const r2 = await fetch(targetId, { method: 'DELETE' })
+                        ok = r2.ok
+                      }
+                      if (ok) setItems(prev => prev.filter(x => x.id !== it.id))
                     }}
                   >刪除</button>
                 </td>
