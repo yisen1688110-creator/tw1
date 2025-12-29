@@ -6,7 +6,7 @@ export const profile = {
     items: [
       { label: '姓名', value: '黃智衡' },
       { label: '性別', value: '男' },
-      { label: '年齡', value: '59 歲' },
+      { label: '年齡', value: '64 歲' },
       { label: '國籍', value: '中華民國（台灣）' },
       { label: '出生地', value: '台北市' },
       {
